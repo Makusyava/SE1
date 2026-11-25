@@ -144,7 +144,7 @@ istream& operator>>(istream& stream, Complex& a)
 	stream >> a.re_ >> a.im_ >> tmp;
 	return stream;
 }
-ostream& operator<<(ostream& stream, Complex& a)
+ostream& operator<<(ostream& stream, const Complex& a)
 {
 	stream << a.re_;
 	if (!(a.im_ < 0))

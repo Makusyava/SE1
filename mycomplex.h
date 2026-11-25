@@ -16,7 +16,7 @@ public:
 
 
 
-	friend std::ostream& operator<<(std::ostream&, Complex&);
+	friend std::ostream& operator<<(std::ostream&, const Complex&);
 
 	Complex operator+(const Complex&) const;
 	Complex operator-(const Complex&) const;
