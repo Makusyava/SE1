@@ -2,16 +2,12 @@
 #include <cmath>
 #include "mycomplex.h"
 using namespace std;
-Complex::Complex(double aRe, double aIm)
+Complex::Complex(double aRe, double aIm) : re_(aRe), im_(aIm)
 {
-	re_ = aRe;
-	im_ = aIm;
 }
 
-Complex::Complex(const Complex& aRval)
+Complex::Complex(const Complex& aRval) : re_(aRval.re_), im_(aRval.im_)
 {
-	re_ = aRval.re_;
-	im_ = aRval.im_;
 }
 Complex::~Complex()
 {
@@ -23,44 +19,44 @@ void Complex::set(double aRe, double aIm)
 	re_ = aRe;
 	im_ = aIm;
 }
-Complex::operator double()
+Complex::operator double() const
 {
 	return abs();
 }
 
-double Complex::abs()
+double Complex::abs() const
 {
 	return sqrt(re_ * re_ + im_ * im_);
 }
-Complex Complex::operator+(const Complex& aRval)
+Complex Complex::operator+(const Complex& aRval) const
 {
 	Complex Result;
 	Result.re_ = re_ + aRval.re_;
 	Result.im_ = im_ + aRval.im_;
 	return Result;
 }
-Complex Complex::operator-(const Complex& aRval)
+Complex Complex::operator-(const Complex& aRval) const
 {
 	Complex Result;
 	Result.re_ = re_ - aRval.re_;
 	Result.im_ = im_ - aRval.im_;
 	return Result;
 }
-Complex Complex::operator+(const double& aval)
+Complex Complex::operator+(const double& aval) const
 {
 	Complex result;
 	result.re_ = re_ + aval;
 	result.im_ = im_;
 	return result;
 }
-Complex Complex::operator-(const double& aRval)
+Complex Complex::operator-(const double& aRval) const
 {
 	Complex Result(*this);
 	Result.re_ = re_ - aRval;
 	return Result;
 }
 
-Complex Complex::operator*(const Complex& aRval)
+Complex Complex::operator*(const Complex& aRval) const
 {
 	Complex Result;
 	Result.re_ = re_ * aRval.re_ - im_ * aRval.im_;
@@ -68,14 +64,14 @@ Complex Complex::operator*(const Complex& aRval)
 	return Result;
 }
 
-Complex Complex::operator*(const double& aRval)
+Complex Complex::operator*(const double& aRval) const
 {
 	Complex Result;
 	Result.re_ = re_ * aRval;
 	Result.im_ = im_ * aRval;
 	return Result;
 }
-Complex Complex::operator/(const double& aRval)
+Complex Complex::operator/(const double& aRval) const
 {
 	Complex Result;
 	Result.re_ = re_ / aRval;
