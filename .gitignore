@@ -6,3 +6,5 @@ check_compare
 .depend/
 bin/
 obj/
+doc/html/
+doc/latex/
